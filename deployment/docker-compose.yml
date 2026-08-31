@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  cyclotrack-app:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile.backend
+    container_name: cyclotrack_backend
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    volumes:
+      - ../cyclotrack.db:/app/cyclotrack.db
+      - ../frontend/dist:/app/frontend/dist
+    environment:
+      - PORT=3001
+      - NODE_ENV=production

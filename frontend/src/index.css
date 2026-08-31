@@ -1,0 +1,215 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-main: #f8fafc;
+  --bg-card: rgba(255, 255, 255, 0.92);
+  --bg-card-hover: #ffffff;
+  --border-glass: rgba(226, 232, 240, 0.9);
+  --accent-cyan: #0284c7;
+  --accent-green: #059669;
+  --accent-magenta: #e11d48;
+  --accent-warning: #d97706;
+  --accent-danger: #dc2626;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: #0f172a;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  user-select: none;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: 'Outfit', sans-serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Glassmorphism & Card Classes for Light Theme */
+.glass-panel {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glass);
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+}
+
+.glass-card {
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  border-color: rgba(2, 132, 199, 0.4);
+  box-shadow: 0 10px 25px -3px rgba(2, 132, 199, 0.1), 0 4px 6px -4px rgba(2, 132, 199, 0.05);
+}
+
+/* Glow Effects */
+.glow-cyan {
+  box-shadow: 0 4px 20px rgba(2, 132, 199, 0.25);
+}
+
+.glow-green {
+  box-shadow: 0 4px 20px rgba(16, 185, 129, 0.25);
+}
+
+.glow-sos {
+  box-shadow: 0 0 25px rgba(220, 38, 38, 0.4);
+  animation: pulse-sos 1.2s infinite ease-in-out;
+}
+
+@keyframes pulse-sos {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 15px rgba(220, 38, 38, 0.3);
+  }
+  50% {
+    transform: scale(1.02);
+    box-shadow: 0 0 35px rgba(220, 38, 38, 0.6);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(241, 245, 249, 0.8);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.5);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(2, 132, 199, 0.6);
+}
+
+/* Leaflet Map Custom Styler for Light Theme */
+.leaflet-container {
+  background: #f1f5f9 !important;
+  font-family: 'Inter', sans-serif !important;
+  width: 100%;
+  height: 100%;
+}
+
+/* Invert OSM Tiles for Dark Mode Option */
+.dark-tiles-clean,
+.dark-tiles .leaflet-tile {
+  filter: brightness(0.65) invert(1) contrast(2.4) hue-rotate(200deg) saturate(0.25) brightness(0.8);
+}
+
+/* Custom Leaflet Marker Elements */
+.rider-marker-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: #0f172a;
+  font-weight: 800;
+  font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.25), 0 0 0 2px #ffffff;
+  border: 2px solid #ffffff;
+  transition: transform 0.3s ease;
+}
+
+.rider-marker-pin.is-sos {
+  animation: pulse-sos 0.8s infinite;
+  background-color: #dc2626 !important;
+  border-color: #fef2f2 !important;
+  color: #ffffff !important;
+}
+
+.rider-marker-pin.is-offcourse {
+  border-color: #d97706 !important;
+}
+
+.waypoint-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  font-family: 'Outfit', sans-serif;
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.18);
+  white-space: nowrap;
+}
+
+/* Leaflet Popup customization for Light Theme */
+.leaflet-popup-content-wrapper {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px !important;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.15) !important;
+}
+
+.leaflet-popup-tip {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1;
+}
+
+/* Mobile Safe Area Inset Support (Gesture Nav & Notch) */
+.pb-safe {
+  padding-bottom: max(22px, env(safe-area-inset-bottom, 22px));
+}
+
+.mb-safe {
+  margin-bottom: max(20px, env(safe-area-inset-bottom, 20px));
+}
+
+/* Mobile Leaflet Controls adjustments */
+@media (max-width: 768px) {
+  .leaflet-bottom.leaflet-right {
+    bottom: 24px !important;
+    right: 12px !important;
+  }
+  .leaflet-control-zoom {
+    border: 2px solid #cbd5e1 !important;
+    border-radius: 12px !important;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+  }
+}
+
+/* Animation utilities */
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
