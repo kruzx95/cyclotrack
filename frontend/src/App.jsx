@@ -297,7 +297,8 @@ export default function App() {
             onClearLogs={() => {
               if (activeEvent?.id) fetchHistory(activeEvent.id);
             }}
-            onBackToGate={() => handleRoleChange('spectator')}
+            onBackToGate={() => handleRoleChange('gate')}
+            onViewAsSpectator={() => handleRoleChange('spectator')}
             wsClient={wsRef.current}
           />
         )}

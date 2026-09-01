@@ -18,6 +18,7 @@ export default function AdminPanel({
   onParticipantsUpdated,
   onClearLogs,
   onBackToGate,
+  onViewAsSpectator,
   wsClient
 }) {
   const [isAdminAuth, setIsAdminAuth] = useState(() => {
@@ -55,6 +56,7 @@ export default function AdminPanel({
   const handleAdminLogout = () => {
     setIsAdminAuth(false);
     sessionStorage.removeItem('cyclotrack_admin_logged');
+    if (onBackToGate) onBackToGate();
   };
 
   // If Not Authenticated -> Show Admin PIN Modal
@@ -137,7 +139,7 @@ export default function AdminPanel({
 
         <div className="flex items-center gap-2">
           <button
-            onClick={onBackToGate}
+            onClick={onViewAsSpectator}
             className="py-2 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-all"
           >
             Lihat Sebagai Penonton

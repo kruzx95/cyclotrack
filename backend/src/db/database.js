@@ -88,36 +88,45 @@ export function initDatabase() {
 
   // Auto-seed default event if none exists
   const existingEvent = db.prepare('SELECT id FROM events WHERE is_active = 1 LIMIT 1').get();
+  let activeEventId = existingEvent?.id;
+
   if (!existingEvent) {
-    console.log('🌱 Seeding default event and 30 participants...');
+    console.log('🌱 Seeding default event...');
     const defaultRoute = generateDefaultRouteData();
-    const eventId = 'event_demo_01';
+    activeEventId = 'event_demo_01';
 
     const insertEvent = db.prepare(`
       INSERT INTO events (id, name, description, gpx_data, is_active, admin_pin)
       VALUES (?, ?, ?, ?, 1, '1234')
     `);
     insertEvent.run(
-      eventId,
+      activeEventId,
       'CycloTrack 45K Endurance Challenge',
       'Event Sepeda Endurance 45 km — Rute Menanjak & Wisata Alam',
       JSON.stringify(defaultRoute)
     );
+  }
 
-    const defaultParticipants = generateDefault30Participants(eventId);
-    const insertParticipant = db.prepare(`
-      INSERT INTO participants (id, event_id, bib, name, pin, color, emergency_phone)
-      VALUES (@id, @event_id, @bib, @name, @pin, @color, @emergency_phone)
-    `);
+  // Ensure active event has the 30 master participants seeded
+  if (activeEventId) {
+    const pCount = db.prepare('SELECT COUNT(*) as count FROM participants WHERE event_id = ?').get(activeEventId);
+    if (!pCount || pCount.count === 0) {
+      console.log(`🌱 Seeding 30 master participants for event: ${activeEventId}...`);
+      const defaultParticipants = generateDefault30Participants(activeEventId);
+      const insertParticipant = db.prepare(`
+        INSERT OR REPLACE INTO participants (id, event_id, bib, name, pin, color, emergency_phone)
+        VALUES (@id, @event_id, @bib, @name, @pin, @color, @emergency_phone)
+      `);
 
-    const insertMany = db.transaction((riders) => {
-      for (const rider of riders) {
-        insertParticipant.run(rider);
-      }
-    });
+      const insertMany = db.transaction((riders) => {
+        for (const rider of riders) {
+          insertParticipant.run(rider);
+        }
+      });
 
-    insertMany(defaultParticipants);
-    console.log('✅ Default event & 30 participants seeded successfully.');
+      insertMany(defaultParticipants);
+      console.log('✅ 30 master participants seeded successfully.');
+    }
   }
 }
 
