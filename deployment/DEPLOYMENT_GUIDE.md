@@ -21,10 +21,11 @@ sudo apt install -y nodejs git nginx certbot python3-certbot-nginx
 sudo npm install -g pm2
 ```
 
-### 2. Upload / Clone Source Code ke VPS
-Letakkan folder proyek di `/var/www/cyclotrack` atau `~/cyclotrack`:
+### 2. Clone Source Code ke VPS
+Clone repositori ke folder tujuan (misalnya `~/cyclotrack`):
 
 ```bash
+git clone https://github.com/kruzx95/cyclotrack.git ~/cyclotrack
 cd ~/cyclotrack
 
 # Install dependencies backend

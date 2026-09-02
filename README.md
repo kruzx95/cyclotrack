@@ -23,22 +23,81 @@ Aplikasi ini dibangun menggunakan arsitektur **Offline-First**, **Vite + React P
 
 ---
 
+## 📋 Prasyarat Sistem (Prerequisites)
+
+Sebelum melakukan clone dan menjalankan proyek, pastikan komputer/server Anda telah terinstall:
+- **Git** ([Unduh Git](https://git-scm.com/))
+- **Node.js** v18.x atau v20.x+ LTS ([Unduh Node.js](https://nodejs.org/))
+- **npm** v9+ (sudah sepaket dengan Node.js)
+
+---
+
+## 📥 Cara Clone & Setup Proyek
+
+### 1. Clone Repositori
+
+Pilih salah satu metode clone yang sesuai:
+
+**Menggunakan HTTPS:**
+```bash
+git clone https://github.com/kruzx95/cyclotrack.git
+cd cyclotrack
+```
+
+**Atau menggunakan SSH:**
+```bash
+git clone git@github.com:kruzx95/cyclotrack.git
+cd cyclotrack
+```
+
+---
+
 ## 🚀 Cara Menjalankan Lokal (Development)
 
-### 1. Jalankan Backend (Port 3001)
+Setelah proses clone selesai dan Anda berada di dalam direktori `cyclotrack`:
+
+### 1. Konfigurasi Environment (Opsional)
+Salin berkas konfigurasi contoh backend jika Anda ingin mengubah pengaturan default:
+```bash
+cp backend/.env.example backend/.env
+```
+*(Default Port: `3001`, Default Admin PIN: `1234`)*
+
+### 2. Jalankan Backend (Port 3001)
+Buka terminal dan jalankan:
 ```bash
 cd backend
 npm install
 npm run dev
 ```
+Backend API & WebSocket server akan aktif di `http://localhost:3001`.
 
-### 2. Jalankan Frontend (Port 5173)
+### 3. Jalankan Frontend (Port 5173)
+Buka terminal baru dan jalankan:
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
-Buka browser di `http://localhost:5173`.
+Frontend Vite server akan aktif di `http://localhost:5173`.
+
+> **💡 Tips: Menjalankan dari Root Folder**
+> Anda juga dapat menginstal dan menjalankan langsung dari direktori utama (`root`):
+> ```bash
+> # Install dependencies kedua folder
+> npm --prefix backend install
+> npm --prefix frontend install
+> 
+> # Jalankan service (buka di terminal terpisah)
+> npm run dev:backend
+> npm run dev:frontend
+> ```
+
+### 4. Akses Aplikasi
+Buka browser dan akses `http://localhost:5173`:
+- **Admin**: Masuk ke menu Admin dengan default PIN `1234` (untuk mengunggah rute GPX dan menjalankan bot simulator).
+- **Rider**: Login dengan nomor BIB (contoh: `101`, PIN default: `1234`).
+- **Spectator**: Menonton posisi seluruh rider dan leaderboard secara real-time.
 
 ---
 
